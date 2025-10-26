@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBot – PSG College Chat Assistant</title>
+
+  <style>
+    /* 🌐 Overall Layout */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 💬 Chat Container */
+    .chat-container {
+      width: 420px;
+      height: 600px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1s ease;
+    }
+
+    /* 👋 Header */
+    .chat-header {
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 📦 Chat Box */
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+      background: #f7faff;
+    }
+
+    /* 💬 Message Bubbles */
+    .bot-message, .user-message {
+      margin: 8px 0;
+      padding: 12px 14px;
+      border-radius: 18px;
+      line-height: 1.5;
+      max-width: 80%;
+      font-size: 0.95rem;
+      word-wrap: break-word;
+      animation: slideUp 0.3s ease;
+    }
+
+    .bot-message {
+      background: #e3f2fd;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .user-message {
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* 🖊️ Input Area */
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ddd;
+      background: white;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      padding: 15px;
+      font-size: 1rem;
+      border-radius: 0;
+      outline: none;
+      background: #fafafa;
+    }
+
+    button {
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      color: white;
+      border: none;
+      padding: 15px 22px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #005fcb, #00a3d1);
+      transform: scale(1.05);
+    }
+
+    /* ✨ Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 480px) {
+      .chat-container {
+        width: 90%;
+        height: 85vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🤖 CampusBot – PSG Tech</div>
+    <div class="chat-box" id="chatBox">
+      <div class="bot-message">👋 Hello! I’m CampusBot from PSG College of Technology. Ask me anything!</div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const userInput = document.getElementById("userInput");
+
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (!message) return;
+
+      appendMessage("user", message);
+      userInput.value = "";
+
+      setTimeout(() => {
+        const reply = getBotResponse(message);
+        appendMessage("bot", reply);
+      }, 600);
+    }
+
+    function appendMessage(sender, text) {
+      const messageDiv = document.createElement("div");
+      messageDiv.classList.add(sender === "user" ? "user-message" : "bot-message");
+      messageDiv.textContent = text;
+      chatBox.appendChild(messageDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+      input = input.toLowerCase();
+
+      if (input.includes("hello") || input.includes("hi")) {
+        return "Hello! 👋 How can I assist you about PSG Tech today?";
+      } 
+      else if (input.includes("college name") || input.includes("about psg")) {
+        return "This is PSG College of Technology, Coimbatore — one of India’s leading engineering institutions.";
+      } 
+      else if (input.includes("timing") || input.includes("college hours")) {
+        return "The college operates from 8:30 AM to 4:30 PM, Monday to Friday.";
+      } 
+      else if (input.includes("principal")) {
+        return "The Principal of PSG Tech is Dr. K. Prakasan.";
+      } 
+      else if (input.includes("courses") || input.includes("departments")) {
+        return "PSG Tech offers various programs like B.E, B.Tech, MCA, MBA, and Ph.D across multiple disciplines.";
+      } 
+      else if (input.includes("placement")) {
+        return "PSG Tech’s placement cell collaborates with companies like TCS, Infosys, Amazon, Zoho, and Caterpillar.";
+      } 
+      else if (input.includes("library")) {
+        return "The PSG Tech library is open from 8:00 AM to 8:00 PM with thousands of books, journals, and e-resources.";
+      } 
+      else if (input.includes("canteen")) {
+        return "Yes! The campus has multiple canteens providing tasty and hygienic food at affordable prices.";
+      } 
+      else if (input.includes("holiday")) {
+        return "You can check the academic calendar and holidays at https://www.psgtech.edu.";
+      } 
+      else if (input.includes("location") || input.includes("address")) {
+        return "PSG College of Technology is located in Peelamedu, Coimbatore – 641004, Tamil Nadu.";
+      } 
+      else if (input.includes("contact") || input.includes("email") || input.includes("phone")) {
+        return "You can contact PSG Tech at 📞 0422-2572177 or email info@psgtech.ac.in.";
+      } 
+      else if (input.includes("admission")) {
+        return "Admissions are based on TNEA counseling for UG and Anna University norms for PG programs.";
+      } 
+      else if (input.includes("mca")) {
+        return "The MCA program at PSG Tech is a 2-year full-time course known for its excellent placement record.";
+      } 
+      else if (input.includes("festival") || input.includes("symposium")) {
+        return "PSG Tech hosts technical and cultural events like Kriya, Renaissance, and Techfest annually.";
+      } 
+      else if (input.includes("thank")) {
+        return "You're most welcome! 😊";
+      } 
+      else {
+        return "I'm not sure about that 🤔. Please visit https://www.psgtech.edu for more details.";
+      }
+    }
+  </script>
+</body>
+</html>
